@@ -9,10 +9,7 @@ import (
 
 func createTestBuildroot(b *testing.B, fileCount int) string {
 	b.Helper()
-	dir, err := os.MkdirTemp("", "scanner-bench")
-	if err != nil {
-		b.Fatal(err)
-	}
+	dir := b.TempDir()
 	for i := 0; i < fileCount; i++ {
 		subdir := filepath.Join(dir, "usr", "lib")
 		if err := os.MkdirAll(subdir, 0755); err != nil {
@@ -27,7 +24,6 @@ func createTestBuildroot(b *testing.B, fileCount int) string {
 
 func BenchmarkScanDirectory_Small(b *testing.B) {
 	dir := createTestBuildroot(b, 100)
-	defer os.RemoveAll(dir)
 	scanner := NewScanner(10, nil)
 	b.ResetTimer()
 	b.ReportAllocs()
@@ -38,7 +34,6 @@ func BenchmarkScanDirectory_Small(b *testing.B) {
 
 func BenchmarkScanDirectory_Medium(b *testing.B) {
 	dir := createTestBuildroot(b, 1000)
-	defer os.RemoveAll(dir)
 	scanner := NewScanner(10, nil)
 	b.ResetTimer()
 	b.ReportAllocs()
@@ -49,7 +44,6 @@ func BenchmarkScanDirectory_Medium(b *testing.B) {
 
 func BenchmarkGetNormalizedPaths(b *testing.B) {
 	dir := createTestBuildroot(b, 500)
-	defer os.RemoveAll(dir)
 	scanner := NewScanner(10, nil)
 	result, _ := scanner.ScanDirectory(dir)
 	b.ResetTimer()
