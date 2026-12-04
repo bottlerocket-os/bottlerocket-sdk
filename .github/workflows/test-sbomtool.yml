@@ -1,0 +1,43 @@
+name: Test sbomtool
+on:
+    pull_request:
+        branches:
+            - "*"
+        paths:
+            - "sbomtool/**"
+            - ".github/workflows/test-sbomtool.yml"
+permissions:
+    contents: read
+jobs:
+    lint:
+        runs-on:
+            group: bottlerocket
+            labels: bottlerocket_ubuntu-latest_8-core
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-go@v7
+              with:
+                  go-version-file: sbomtool/go.mod
+                  cache-dependency-path: sbomtool/go.sum
+            - uses: golangci/golangci-lint-action@v9
+              with:
+                  version: v2.13.2
+                  install-only: true
+            - run: make check-fmt
+              working-directory: ./sbomtool
+            - run: make check-lints
+              working-directory: ./sbomtool
+    test:
+        runs-on:
+            group: bottlerocket
+            labels: bottlerocket_ubuntu-latest_8-core
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-go@v7
+              with:
+                  go-version-file: sbomtool/go.mod
+                  cache-dependency-path: sbomtool/go.sum
+            - run: make build
+              working-directory: ./sbomtool
+            - run: make unit-tests
+              working-directory: ./sbomtool
