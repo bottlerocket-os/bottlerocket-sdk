@@ -10,6 +10,9 @@ import (
 	"github.com/anchore/syft/syft"
 	"github.com/anchore/syft/syft/sbom"
 	"golang.org/x/sync/errgroup"
+	// Register the "sqlite" database/sql driver. syft's RPM cataloger needs
+	// it to read newer (sqlite-backed) RPM databases during generation.
+	_ "modernc.org/sqlite"
 
 	"github.com/bottlerocket-os/bottlerocket-sdk/sbomtool/go/internal/reproducible"
 )
