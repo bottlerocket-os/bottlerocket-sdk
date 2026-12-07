@@ -28,14 +28,8 @@ func createTestSBOM(b *testing.B, dir string) sbom.SBOM {
 
 func setupBenchDir(b *testing.B, fileCount int) (string, string) {
 	b.Helper()
-	buildDir, err := os.MkdirTemp("", "gen-bench-build")
-	if err != nil {
-		b.Fatal(err)
-	}
-	outDir, err := os.MkdirTemp("", "gen-bench-out")
-	if err != nil {
-		b.Fatal(err)
-	}
+	buildDir := b.TempDir()
+	outDir := b.TempDir()
 	for i := 0; i < fileCount; i++ {
 		if err := os.WriteFile(filepath.Join(buildDir, fmt.Sprintf("file%d", i)), []byte("x"), 0644); err != nil {
 			b.Fatal(err)
@@ -46,8 +40,6 @@ func setupBenchDir(b *testing.B, fileCount int) (string, string) {
 
 func BenchmarkCreateSpdxSbom_Small(b *testing.B) {
 	buildDir, outDir := setupBenchDir(b, 10)
-	defer os.RemoveAll(buildDir)
-	defer os.RemoveAll(outDir)
 	s := createTestSBOM(b, buildDir)
 	b.ResetTimer()
 	b.ReportAllocs()
@@ -58,8 +50,6 @@ func BenchmarkCreateSpdxSbom_Small(b *testing.B) {
 
 func BenchmarkCreateCyclonedxSbom_Small(b *testing.B) {
 	buildDir, outDir := setupBenchDir(b, 10)
-	defer os.RemoveAll(buildDir)
-	defer os.RemoveAll(outDir)
 	s := createTestSBOM(b, buildDir)
 	b.ResetTimer()
 	b.ReportAllocs()
