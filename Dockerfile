@@ -352,7 +352,7 @@ RUN \
 
 RUN \
   install -p -m 0644 -Dt licenses COPYRIGHT LICENSE-* && \
-  install -p -m 0644 -Dt licenses/rustdoc \
+  install -p -m 0644 -Dt licenses-rustdoc \
     src/librustdoc/html/static/COPYRIGHT.txt \
     src/librustdoc/html/static/LICENSE-*.txt \
     src/librustdoc/html/static/fonts/*-LICENSE.*
@@ -1027,6 +1027,9 @@ COPY --chown=0:0 --from=sdk-rust /usr/libexec/rust/ /usr/libexec/rust/
 COPY --chown=0:0 --from=sdk-rust \
   /home/builder/rust/licenses/ \
   /usr/share/licenses/rust/
+COPY --chown=0:0 --from=sdk-rust \
+  /home/builder/rust/licenses-rustdoc/ \
+  /usr/share/licenses/rustdoc/
 
 # "sdk-llvm" has our LLVM toolchain.
 COPY --chown=0:0 --from=sdk-llvm / /
