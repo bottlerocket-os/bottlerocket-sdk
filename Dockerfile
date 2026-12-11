@@ -514,8 +514,8 @@ ENV GO111MODULE="auto"
 USER root
 RUN dnf -y install golang
 
-ENV GO126VER="1.26.11"
-ENV GO127VER="1.27.4"
+ENV GO126VER="1.26.12"
+ENV GO127VER="1.27.5"
 
 # =^..^=   =^..^=   =^..^=   =^..^=   =^..^=   =^..^=   =^..^=   =^..^=   =^..^=
 
